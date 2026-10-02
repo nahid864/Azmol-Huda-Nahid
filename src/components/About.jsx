@@ -34,7 +34,7 @@ const softSkills = [
 ]
 
 const highlights = [
-  'B.Sc in CSE — Daffodil International University (2023)',
+  'B.Sc in CSE — Daffodil International University (2024)',
   'Full-stack builds in Laravel/PHP & React — e-commerce, POS and admin systems, end to end',
   'Radio Engineer at Taurus International (Sep 2024 – Feb 2025)',
   'Graphic Design Intern — Zenana & 1972 Conscious (Jun–Oct 2025)',
