@@ -76,13 +76,12 @@ const projects = [
     tech: ['JavaScript', 'HTML5', 'CSS3', 'Bootstrap'],
     problem: 'Needed a clean, minimal app-showcase landing page with fast load time and mobile-first layout.',
     solution: 'Crafted a hand-coded HTML/CSS/JS site with Bootstrap grid, custom animations and zero dependencies beyond Bootstrap.',
-    result: 'Lighthouse performance score 95+, loads in under 1.5 s on mobile.',
+    result: 'A light, responsive landing page, published on GitHub Pages.',
     role: 'Solo Front-end Developer',
     features: [
       'Mobile-first responsive layout',
       'Custom CSS animations',
       'Bootstrap grid system',
-      'Lighthouse 95+ performance',
     ],
     github: 'https://github.com/nahid864',
     live: 'https://nahid864.github.io/tinyone',
@@ -116,7 +115,7 @@ const projects = [
     tech: ['JavaScript', 'HTML5', 'CSS3', 'Bootstrap'],
     problem: 'A lifestyle blog needed a minimal, elegant design that puts photography and content front and centre.',
     solution: 'Created a clean masonry-style blog layout with full-width hero images, grid posts and a minimal newsletter section.',
-    result: 'Sleek, brand-consistent presentation with excellent readability that resonated perfectly with the target audience.',
+    result: 'A clean, readable blog layout, published on GitHub Pages.',
     role: 'Solo Front-end Developer',
     features: [
       'Masonry-style blog grid',
