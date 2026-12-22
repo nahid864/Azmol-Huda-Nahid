@@ -38,8 +38,11 @@ const caseCard = (id, slug) => {
 const projects = [
   caseCard(5, 'everyday-crackers'),
   caseCard(9, 'nuigent'),
+  caseCard(12, 'nui-studio'),
+  caseCard(13, 'nui-dev'),
   caseCard(10, 'savoria'),
   caseCard(11, 'medicore'),
+  caseCard(14, 'azlin'),
   caseCard(6, 'bloomsberry'),
   {
     id: 8,
@@ -122,7 +125,7 @@ const projects = [
       'Typography-led readability',
     ],
     github: 'https://github.com/nahid864',
-    live: 'https://nahid864.github.io/Minimo',
+    live: 'https://nahid864.github.io/Minimo_full/',
     era: 'earlier',
   },
 ]

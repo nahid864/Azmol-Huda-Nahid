@@ -149,7 +149,7 @@ export default function ArchitectureDiagram() {
         <Arrow d="M 300 486 V 512" accent={ORANGE} dashed />
       </svg>
       <figcaption className="text-brand-gray text-xs mt-4 leading-relaxed">
-        Both systems are live. The agent never touches the shop database directly:
+        The shop is live; the agent runs on my own hardware. It never touches the shop database directly:
         it holds an API token scoped to the catalogue and a staff account with 3 of
         11 permission modules, so a mistake on the AI side cannot reach orders,
         customers or settings.

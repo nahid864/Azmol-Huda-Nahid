@@ -5,10 +5,10 @@ await page.goto('http://localhost:5173', { waitUntil: 'networkidle', timeout: 15
 // scroll to portfolio
 await page.evaluate(() => document.getElementById('portfolio')?.scrollIntoView());
 await page.waitForTimeout(1200);
-await page.screenshot({ path: 'c:/portfolio-main/verify-screenshots/portfolio-updated.png', fullPage: false });
-// click first card (admin panel)
-await page.locator('#portfolio .group').first().click();
+await page.screenshot({ path: 'verify-screenshots/portfolio-updated.png', fullPage: false });
+// click a card that opens a modal (production projects open a case-study page)
+await page.locator('#portfolio .group', { hasText: 'Beanova' }).first().click();
 await page.waitForTimeout(600);
-await page.screenshot({ path: 'c:/portfolio-main/verify-screenshots/admin-panel-modal.png', fullPage: false });
+await page.screenshot({ path: 'verify-screenshots/admin-panel-modal.png', fullPage: false });
 await browser.close();
 console.log('Done');

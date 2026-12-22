@@ -9,7 +9,7 @@ const aiSkills = [
   {
     icon: <Bot size={22} />,
     title: 'Grounded answers, not guesses',
-    level: 'In production',
+    level: 'Built into Nuigent',
     tone: 'strong',
     blurb: 'Replies built from real prices, stock and customer history.',
     detail:
@@ -18,7 +18,7 @@ const aiSkills = [
   {
     icon: <Workflow size={22} />,
     title: 'A human gate on every send',
-    level: 'In production',
+    level: 'Built into Nuigent',
     tone: 'strong',
     blurb: 'Approve, edit or reject before anything reaches a customer.',
     detail:
@@ -27,7 +27,7 @@ const aiSkills = [
   {
     icon: <Sparkles size={22} />,
     title: 'Six models with a judge',
-    level: 'In production',
+    level: 'Built into Nuigent',
     tone: 'strong',
     blurb: 'Five Groq models plus Gemini, merged by a judge model.',
     detail:
@@ -36,7 +36,7 @@ const aiSkills = [
   {
     icon: <Search size={22} />,
     title: 'Tested like software, not a demo',
-    level: '1,089 tests',
+    level: '2,811 tests',
     tone: 'active',
     blurb: 'Tenant isolation proved by a test that reads the source.',
     detail:
@@ -111,15 +111,24 @@ export default function AIAutomation() {
           </h2>
           <p className="text-brand-gray text-sm sm:text-base max-w-2xl mx-auto mt-3 leading-relaxed">
             Plenty of people can call an LLM API. The hard part is making one safe
-            enough to answer your customers unsupervised. Everything below runs in
-            Nuigent, the agent handling the front desk of my own shop, 24/7.
+            enough to answer your customers unsupervised. Everything below is built
+            into Nuigent, the agent I made for the front desk of my own shop.
           </p>
-          <a
-            href="#/work/nuigent"
-            className="inline-flex items-center gap-1.5 text-brand-orange text-sm font-semibold mt-4 hover:gap-2.5 transition-all"
-          >
-            Read the Nuigent case study <ArrowRight size={14} />
-          </a>
+          <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 mt-4">
+            {[
+              ['Nuigent', '#/work/nuigent'],
+              ['Nui Studio: video pipeline', '#/work/nui-studio'],
+              ['Nui Dev: coding agents', '#/work/nui-dev'],
+            ].map(([label, href]) => (
+              <a
+                key={href}
+                href={href}
+                className="inline-flex items-center gap-1.5 text-brand-orange text-sm font-semibold hover:gap-2.5 transition-all"
+              >
+                {label} <ArrowRight size={14} />
+              </a>
+            ))}
+          </div>
         </div>
 
         {/* Skill cards — flip on hover, but only when motion is welcome.

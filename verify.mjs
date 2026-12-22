@@ -2,7 +2,7 @@ import { chromium } from 'playwright';
 import { mkdir } from 'fs/promises';
 import { existsSync } from 'fs';
 
-const OUT = 'c:/portfolio-main/verify-screenshots';
+const OUT = 'verify-screenshots';
 if (!existsSync(OUT)) await mkdir(OUT, { recursive: true });
 
 const browser = await chromium.launch({ headless: true });
@@ -54,7 +54,7 @@ await check('Hero photo loads', async () => {
 // 5. Navbar links
 await check('Navbar links', async () => {
   const texts = await page.locator('header nav button, header nav a').allInnerTexts();
-  const expected = ['About', 'Services', 'Portfolio', 'Skills', 'Blog', 'Contact'];
+  const expected = ['About', 'Services', 'Portfolio', 'Skills', 'Contact'];
   const found = expected.filter(e => texts.some(t => t.includes(e)));
   return found.length >= 5 ? `Found: ${found.join(', ')}` : false;
 });
@@ -89,8 +89,8 @@ await check('Portfolio filter buttons', async () => {
   await page.waitForTimeout(800);
   const filterBtns = await page.locator('#portfolio button').allInnerTexts();
   const hasAll = filterBtns.some(t => t === 'All');
-  const hasReact = filterBtns.some(t => t === 'React');
-  return hasAll && hasReact ? `Filters: ${filterBtns.join(', ')}` : false;
+  const hasLaravel = filterBtns.some(t => t === 'Laravel');
+  return hasAll && hasLaravel ? `Filters: ${filterBtns.join(', ')}` : false;
 });
 
 await check('Portfolio project cards', async () => {
@@ -107,9 +107,9 @@ await check('Portfolio browser mockup frames', async () => {
 // Screenshot portfolio
 await page.screenshot({ path: `${OUT}/03-portfolio.png`, fullPage: false });
 
-// 11. Click a project card to open modal
+// 11. Click a project card to open modal (Beanova: production projects open a case-study page instead)
 await check('Portfolio modal opens', async () => {
-  const card = page.locator('#portfolio .group').first();
+  const card = page.locator('#portfolio .group', { hasText: 'Beanova' }).first();
   await card.click();
   await page.waitForTimeout(500);
   const modal = page.locator('.modal-content');
@@ -122,10 +122,28 @@ await check('Portfolio modal opens', async () => {
     return 'Modal opened and closed';
   }
   // Try clicking again (hover overlay may have blocked)
-  await page.locator('#portfolio .group').first().click({ force: true });
+  await card.click({ force: true });
   await page.waitForTimeout(500);
   return (await modal.isVisible()) ? 'Modal opened on second click' : false;
 });
+
+// Every case study page renders, its images load, and nothing scrolls sideways
+for (const slug of ['everyday-crackers', 'nuigent', 'nui-studio', 'nui-dev', 'savoria', 'medicore', 'azlin', 'bloomsberry']) {
+  await check(`Case study: ${slug}`, async () => {
+    const p = await context.newPage();
+    try {
+      await p.goto(`http://localhost:5173/Azmol-Huda-Nahid/#/work/${slug}`, { waitUntil: 'networkidle', timeout: 15000 });
+      return await p.evaluate(async () => {
+        const imgs = [...document.querySelectorAll('main img')];
+        imgs.forEach((i) => { i.loading = 'eager'; });
+        await Promise.all(imgs.map((i) => i.decode().catch(() => {})));
+        const broken = imgs.filter((i) => !i.naturalWidth).length;
+        const wide = document.documentElement.scrollWidth > innerWidth;
+        return imgs.length && !broken && !wide ? `${imgs.length} images loaded` : false;
+      });
+    } finally { await p.close(); }
+  });
+}
 
 // 12. Contact form validation
 await check('Contact form validation', async () => {

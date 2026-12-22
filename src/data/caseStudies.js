@@ -472,18 +472,19 @@ export const CASE_STUDIES = {
   nuigent: {
     slug: 'nuigent',
     title: 'Nuigent',
-    tagline: 'A multi-tenant AI agent platform that runs the customer-facing work of a real shop: replies, orders, posts and campaigns, with a human gate on every outgoing action.',
+    tagline: 'A multi-tenant AI agent platform built for the customer-facing work of a real shop: replies, orders, posts and campaigns, with a human gate on every outgoing action.',
     category: 'AI',
     status: 'building',
-    statusNote: 'Live for Everyday Crackers.BD, 24/7. The interface is still being polished.',
-    live: 'https://agent.nuigent.xyz/',
+    // No `live` link: agent.nuigent.xyz answered 530 on 22 Dec 2026. Add it back
+    // once the address is reliably up.
+    statusNote: 'Built for and used by my own shop, Everyday Crackers.BD. Still in active development, with no public demo at the moment.',
     role: 'Solo Developer: architecture, agents, infrastructure',
     stack: ['Python', 'FastAPI', 'Groq', 'Google Gemini', 'Meta Graph API', 'SQLite', 'Docker', 'Cloudflare Tunnel'],
-    hero: img('nuigent/landing', 'Public landing page at agent.nuigent.xyz.'),
+    hero: img('nuigent/landing', 'The Nuigent landing page.'),
     glance: [
       { value: '6', label: 'models in the reply ensemble' },
-      { value: '478', label: 'automated tests' },
-      { value: '24/7', label: 'live for a real shop' },
+      { value: '2,811', label: 'automated tests passing' },
+      { value: '1', label: 'real shop it was built around' },
       { value: '1', label: 'human gate on every outgoing action' },
     ],
     problem:
@@ -491,7 +492,7 @@ export const CASE_STUDIES = {
     built:
       'Agents that reply to Facebook and Instagram DMs and comments in the owner\'s voice, in Bangla or English, take orders, write and schedule content, render posters and promo videos, and run phased marketing campaigns. Replies come from a six-model ensemble (five Groq models plus Gemini) with a judge that merges or picks the best, so it rides through rate limits. A customer\'s photo is matched to the product by image embedding, not by a sentence about it.',
     outcome:
-      'It runs the customer-facing operation of Everyday Crackers.BD on a dedicated machine behind a Cloudflare tunnel. Messenger sales take stock on the shop website directly, queued and replayed if the site is down. Multi-tenancy is enforced by a test that reads the source and fails the build on any unscoped query.',
+      'It was built around the customer-facing work of Everyday Crackers.BD, and is hosted on a dedicated machine behind a Cloudflare tunnel. Messenger sales take stock on the shop website directly, queued and replayed if the site is down. Multi-tenancy is enforced by a test that reads the source and fails the build on any unscoped query.',
     architecture:
       'Nuigent is the front desk; Everyday Crackers is the shop behind it. The agent holds a token scoped to the catalogue and nothing else, and a sale it takes on Messenger is written to the shop, not to a spreadsheet it hopes someone reconciles later.',
     sections: [
@@ -514,6 +515,148 @@ export const CASE_STUDIES = {
     ],
     note: 'Public pages only. Dashboard screens are behind a login and are being prepared with customer data removed.',
   },
+
+  'nui-studio': {
+    slug: 'nui-studio',
+    title: 'Nui Studio',
+    tagline: 'A short-video pipeline for eight channels: it picks a topic, writes and fact checks the script, draws the scenes in code, voices, renders and reviews the result.',
+    category: 'AI',
+    status: 'building',
+    statusNote: 'In development. It runs on my own machine; publishing has only just started.',
+    role: 'Solo Developer: pipeline, agents, animation engine',
+    stack: ['Python', 'FastAPI', 'SQLite', 'JavaScript', 'Playwright', 'ffmpeg', 'Gemini', 'Groq', 'NVIDIA NIM'],
+    hero: img('nui-studio/covers', 'Covers the studio made for its own videos, in English and Bangla.'),
+    glance: [
+      { value: '8', label: 'channels: four English, four Bangla twins' },
+      { value: '550', label: 'finished videos, dubs included (17 Dec 2026)' },
+      { value: '11', label: 'phases from brief to finished video' },
+      { value: '1,059', label: 'automated tests' },
+    ],
+    problem:
+      'A faceless video channel needs a new, true, watchable video every day. General AI video tools give you stock footage and confident mistakes, and paying per clip rules out running several channels at once.',
+    built:
+      'A pipeline that takes a topic through eleven phases: brief, research, concepts, script, voice, storyboard, critique, sound, render, QA and done. Models write drawing code for each scene, and a JavaScript engine animates it into an HTML page that is rendered to mp4. It is built to run on free model tiers, falling back from one provider to the next when a limit is reached.',
+    outcome:
+      'By 17 December 2026 it had finished 550 videos across the eight channels, 237 of them Bangla dubs. Most are still waiting to be posted: finished videos are handed to Nuigent, which holds the platform accounts, and only a handful are confirmed as published so far.',
+    sections: [
+      {
+        id: 'pipeline',
+        title: 'From a topic to a finished video',
+        intro: 'Each video is one run on a phase engine, so a failed step can be retried and a doubtful one can wait for me.',
+        points: [
+          'A fact gate matches each claim in the script to a researched fact; one that still fails holds the video',
+          'A vision model scores the drawn frames, and weak scenes are redrawn with its notes',
+          'A video whose drawings average under 6 out of 10 is held back from posting',
+          'Bangla twins reuse the storyboard, re-timed to a new narration in my own cloned voice',
+        ],
+        shots: [
+          img('nui-studio/videos', 'One channel\'s videos, with how many scenes passed and the review score.'),
+          img('nui-studio/covers', 'Covers from the animal, history, tech and archive channels.'),
+        ],
+      },
+    ],
+    decisions: [
+      { title: 'Drawn in code, not generated as video', body: 'Scenes are drawing functions, so they stay sharp, can be checked before rendering, and a single weak scene can be redrawn without touching the rest.' },
+      { title: 'A dub is a re-render', body: 'Captions and labels are part of the picture, so swapping the audio would leave English words on screen. The Bangla version is rendered again from the same storyboard.' },
+      { title: 'Making and publishing are separate systems', body: 'The studio never holds a platform login. It hands a finished package to Nuigent over HTTP, with an idempotency key so a retried upload cannot post twice.' },
+    ],
+    note: 'Screens are from a local copy of the studio with its keys removed. Counts come from the studio\'s own database on 17 December 2026.',
+  },
+
+  'nui-dev': {
+    slug: 'nui-dev',
+    title: 'Nui Dev',
+    tagline: 'A development harness: a crew of agents that plans, writes, reviews and tests a code change, with separate pipelines for security, bug fixing, testing and UI review.',
+    category: 'AI',
+    status: 'building',
+    statusNote: 'In development. A local tool I run on my own machine, tried so far on demo projects and on itself.',
+    role: 'Solo Developer: agents, pipelines, console',
+    stack: ['Python', 'FastAPI', 'SQLite', 'Playwright', 'pytest', 'PHPUnit', 'Git worktrees'],
+    hero: img('nui-dev/bug-fix', 'A finished bug-fix run on a demo shop: reproduced by a failing test, then fixed.'),
+    glance: [
+      { value: '9', label: 'agents' },
+      { value: '5', label: 'pipelines, one per kind of work' },
+      { value: '421', label: 'automated tests' },
+      { value: '0', label: 'commits it makes on its own' },
+    ],
+    problem:
+      'A coding agent will happily say it is finished. What is missing is everything around it: a scoped request, a plan, a review that looks for real failures, and tests that were actually run on the final code.',
+    built:
+      'Five pipelines on one gated engine. The delivery crew scopes, plans, codes, reviews and tests a change. The others cover security audits, bug fixing, a test lab with mutation testing, and UI review in a real browser at four widths. The coding agent runs on free models inside a private git worktree.',
+    outcome:
+      'It has built two versions of a demo shop milestone by milestone, one in FastAPI and one in Laravel, and its security pipeline found shop data being written into the page unescaped in code its own agent wrote, which was then fixed. The same report also carried a false alarm, so I still read every finding, and some runs still fail and need me. The test lab is built but has not yet been used on a project.',
+    sections: [
+      {
+        id: 'crew',
+        title: 'Agents with one job each',
+        intro: 'Each agent owns specific phases, and its status is read from live runs rather than drawn on a chart.',
+        points: [
+          'Coding: finishing is refused until the tests have run on the final code',
+          'Security: every candidate ends as confirmed, ruled out or open, and secrets are masked',
+          'Bug fixing: no fix before a test that fails because of the bug',
+          'UI review: provable HTML checks first, then a vision model on the screenshots',
+        ],
+        shots: [
+          img('nui-dev/team', 'The crew, grouped by delivery, security, quality and design.'),
+          img('nui-dev/security', 'A security run on the Laravel demo shop, phase by phase.'),
+        ],
+      },
+    ],
+    decisions: [
+      { title: 'The agent never touches my files until it is done', body: 'It edits a separate worktree. Its diff is checked and applied once, at the end, so a run that crashes or gives up leaves the project as it was.' },
+      { title: 'Writing code always needs a click', body: 'The assistant can start work and approve harmless steps, but never the gate that writes code. Nothing is committed on my behalf.' },
+      { title: 'Rules in code, not in prompts', body: 'An edit that breaks parsing is refused, and a security finding cannot be dismissed without naming the control that stops it.' },
+    ],
+    note: 'Screens are from a local copy, showing demo projects only. Local folder paths are removed.',
+  },
+
+  azlin: {
+    slug: 'azlin',
+    title: 'Azlin Power Solution',
+    tagline: 'A Laravel site for a solar company in Bangladesh: packages, a load calculator, order requests and an admin, in English and Bangla.',
+    category: 'Laravel',
+    status: 'built',
+    statusNote: 'Built, not launched. The company\'s domain still serves its previous WordPress site.',
+    role: 'Solo Full-Stack Developer',
+    stack: ['Laravel 12', 'PHP 8.2', 'Blade', 'Tailwind CSS', 'JavaScript', 'MySQL'],
+    hero: img('azlin/calculator', 'The load calculator: count the appliances, get a matching package.'),
+    glance: [
+      { value: '2', label: 'languages, each with its own URLs' },
+      { value: '6', label: 'solar packages, priced in full' },
+      { value: '2', label: 'admin roles: owner and staff' },
+      { value: '2FA', label: 'available on admin accounts' },
+    ],
+    problem:
+      'The company sells complete solar packages, and closes each sale by phone or a site visit. Customers needed a way to work out which package fits their home, see the full price and ask for it online, in Bangla as well as English.',
+    built:
+      'A Laravel 12 site where a visitor counts the appliances they want to keep running, sees a matching package, and sends an order request. There is no online payment, because the team confirms each order by phone. Staff work through orders and messages in a custom admin; only owners can change content, accounts and settings.',
+    outcome:
+      'The site is built and works locally. It is not live yet: hosting, real photos and final company details are still to come. Redirects for the main old WordPress addresses are ready, so existing links will keep working after launch.',
+    sections: [
+      {
+        id: 'customers',
+        title: 'What customers use',
+        intro: 'Built for someone choosing a system during load-shedding, on a phone, in either language.',
+        points: [
+          'Load calculator that suggests a package and estimates backup hours',
+          'Order request with no account and no payment',
+          'Order tracking by order number plus phone',
+          'Repeat submissions within ten minutes return the first order instead of a second',
+        ],
+        shots: [
+          img('azlin/packages', 'Packages with full prices. Product pictures are labelled as concept illustrations.'),
+          img('azlin/calculator-bn', 'The same calculator in Bangla, at its own address.'),
+          img('azlin/track', 'Order tracking: order number plus phone.'),
+        ],
+      },
+    ],
+    decisions: [
+      { title: 'An order is a request', body: 'A solar sale needs a site survey, so checkout records a lead with a snapshot of the price rather than pretending to take payment.' },
+      { title: 'Email never slows the customer', body: 'Order alerts are queued. In a test with a mail server five seconds slow, the customer still had an answer in 0.4 seconds.' },
+      { title: 'Backups that were restored', body: 'The daily database backup was tested by dropping a database and restoring it, Bangla text included.' },
+    ],
+    note: 'Screens are from a local build with seeded catalogue data. Phone numbers are masked.',
+  },
 }
 
-export const CASE_STUDY_ORDER = ['everyday-crackers', 'nuigent', 'savoria', 'medicore', 'bloomsberry']
+export const CASE_STUDY_ORDER = ['everyday-crackers', 'nuigent', 'nui-studio', 'nui-dev', 'savoria', 'medicore', 'azlin', 'bloomsberry']

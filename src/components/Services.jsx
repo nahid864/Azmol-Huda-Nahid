@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import TiltCard from './TiltCard'
 
-/* Four things I have shipped to production and can show you the code for.
+/* Four things I have built end to end, each with a case study behind it.
    The long list this replaced advertised work with nothing to point at. */
 const services = [
   {
@@ -61,8 +61,8 @@ export default function Services() {
             Services That <span className="text-gradient">Deliver Results</span>
           </h2>
           <p className="text-brand-gray text-sm sm:text-base max-w-xl mx-auto mt-3">
-            Four things I have taken to production. Each one links to the project
-            where you can see it working.
+            Four things I have built end to end. Each one links to the project
+            where you can see how it works.
           </p>
         </div>
 

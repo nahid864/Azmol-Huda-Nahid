@@ -175,9 +175,9 @@ export default function Hero() {
                             <p className="text-brand-gray text-sm sm:text-base leading-relaxed max-w-lg">
                                 I build production AI automation on Python and
                                 FastAPI, and the Laravel systems it plugs into.
-                                My own EDC shop runs on both: a Laravel
-                                storefront and an AI agent that answers
-                                customers and takes stock, live, every day.
+                                My own EDC shop is where both meet: a live
+                                Laravel storefront, and an AI agent built to
+                                answer its customers and take stock.
                             </p>
                         </div>
 
@@ -187,9 +187,9 @@ export default function Hero() {
                             style={{ transitionDelay: '0.35s' }}
                         >
                             {[
-                                ['2', 'live production systems'],
-                                ['1,089', 'automated tests'],
-                                ['24/7', 'agent uptime'],
+                                ['1', 'live store I own and run'],
+                                ['3', 'AI systems in active development'],
+                                ['2,811', 'tests passing in Nuigent'],
                             ].map(([value, label]) => (
                                 <div key={label} className="flex items-baseline gap-2">
                                     <span className="text-white font-bold text-lg">{value}</span>

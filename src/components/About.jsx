@@ -138,8 +138,8 @@ export default function About() {
               </p>
               <p>
                 Alongside the web work I build <strong className="text-brand-orange">AI automation</strong>{' '}
-                — Python scripts and n8n flows that take repetitive tasks off a team's plate — and
-                cross-platform mobile apps with <strong className="text-brand-orange">Flutter</strong>.
+                in Python: Nuigent, an agent platform for shops; Nui Studio, a short-video pipeline;
+                and Nui Dev, a crew of coding agents. I also make cross-platform mobile apps with <strong className="text-brand-orange">Flutter</strong>.
                 Web and AI automation are my main focus.
               </p>
               <p>
