@@ -5,6 +5,7 @@ import ArchitectureDiagram from './ArchitectureDiagram'
 
 const STATUS = {
   live: { label: 'Live', tone: 'border-emerald-400/40 text-emerald-300', dot: 'bg-emerald-400' },
+  daily: { label: 'In daily use', tone: 'border-emerald-400/40 text-emerald-300', dot: 'bg-emerald-400' },
   building: { label: 'In development', tone: 'border-brand-orange/40 text-brand-orange', dot: 'bg-brand-orange animate-pulse' },
   built: { label: 'Built · not yet deployed', tone: 'border-sky-400/40 text-sky-300', dot: 'bg-sky-400' },
 }

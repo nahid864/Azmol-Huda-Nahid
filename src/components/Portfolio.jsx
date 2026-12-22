@@ -234,18 +234,22 @@ function BrowserMockup({ image, title, emoji = '💻', tech, accent = '#FF5A1F',
 }
 
 /**
- * The ribbon in the corner of a card. Three honest states:
+ * The ribbon in the corner of a card. The honest states:
+ *   live     — public and open to anyone
+ *   daily    — in daily use by its owner, without a public demo
  *   building — actively being worked on right now
  *   built    — finished and working, but not deployed for the public
  *   (none)   — nothing to say
  */
 function StatusRibbon({ status, live }) {
-  if (status !== 'building' && status !== 'built' && status !== 'live') return null
+  if (!['live', 'daily', 'building', 'built'].includes(status)) return null
 
   const isLive = live && live !== '#'
   const label =
     status === 'live'
       ? 'Live'
+      : status === 'daily'
+      ? 'In daily use'
       : status === 'building'
       ? isLive
         ? 'Live · in progress'

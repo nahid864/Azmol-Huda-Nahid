@@ -474,17 +474,18 @@ export const CASE_STUDIES = {
     title: 'Nuigent',
     tagline: 'A multi-tenant AI agent platform built for the customer-facing work of a real shop: replies, orders, posts and campaigns, with a human gate on every outgoing action.',
     category: 'AI',
-    status: 'building',
-    // No `live` link: agent.nuigent.xyz answered 530 on 22 Dec 2026. Add it back
-    // once the address is reliably up.
-    statusNote: 'Built for and used by my own shop, Everyday Crackers.BD. Still in active development, with no public demo at the moment.',
+    // In daily use at the owner's shop (confirmed by the owner, 23 Dec 2026).
+    // No `live` link: agent.nuigent.xyz answered 530 on 22 Dec 2026 and 200 on
+    // 23 Dec. Add it back once the address is reliably up.
+    status: 'daily',
+    statusNote: 'In daily use at my own shop, Everyday Crackers.BD, and still being developed.',
     role: 'Solo Developer: architecture, agents, infrastructure',
     stack: ['Python', 'FastAPI', 'Groq', 'Google Gemini', 'Meta Graph API', 'SQLite', 'Docker', 'Cloudflare Tunnel'],
     hero: img('nuigent/landing', 'The Nuigent landing page.'),
     glance: [
       { value: '6', label: 'models in the reply ensemble' },
       { value: '2,811', label: 'automated tests passing' },
-      { value: '1', label: 'real shop it was built around' },
+      { value: '1', label: 'real shop using it every day' },
       { value: '1', label: 'human gate on every outgoing action' },
     ],
     problem:
@@ -492,7 +493,7 @@ export const CASE_STUDIES = {
     built:
       'Agents that reply to Facebook and Instagram DMs and comments in the owner\'s voice, in Bangla or English, take orders, write and schedule content, render posters and promo videos, and run phased marketing campaigns. Replies come from a six-model ensemble (five Groq models plus Gemini) with a judge that merges or picks the best, so it rides through rate limits. A customer\'s photo is matched to the product by image embedding, not by a sentence about it.',
     outcome:
-      'It was built around the customer-facing work of Everyday Crackers.BD, and is hosted on a dedicated machine behind a Cloudflare tunnel. Messenger sales take stock on the shop website directly, queued and replayed if the site is down. Multi-tenancy is enforced by a test that reads the source and fails the build on any unscoped query.',
+      'It works every day on the customer-facing side of Everyday Crackers.BD, hosted on a dedicated machine behind a Cloudflare tunnel. Messenger sales take stock on the shop website directly, queued and replayed if the site is down. Multi-tenancy is enforced by a test that reads the source and fails the build on any unscoped query.',
     architecture:
       'Nuigent is the front desk; Everyday Crackers is the shop behind it. The agent holds a token scoped to the catalogue and nothing else, and a sale it takes on Messenger is written to the shop, not to a spreadsheet it hopes someone reconciles later.',
     sections: [

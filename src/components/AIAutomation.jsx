@@ -112,7 +112,7 @@ export default function AIAutomation() {
           <p className="text-brand-gray text-sm sm:text-base max-w-2xl mx-auto mt-3 leading-relaxed">
             Plenty of people can call an LLM API. The hard part is making one safe
             enough to answer your customers unsupervised. Everything below is built
-            into Nuigent, the agent I made for the front desk of my own shop.
+            into Nuigent, the agent that works the front desk of my own shop every day.
           </p>
           <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 mt-4">
             {[
