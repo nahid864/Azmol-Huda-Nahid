@@ -1,73 +1,18 @@
 import { useEffect, useRef, useState } from 'react'
-import { X, ExternalLink, Github, CheckCircle2, Lock, ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react'
+import { X, ExternalLink, Github, CheckCircle2, Lock, ChevronDown } from 'lucide-react'
 import TiltCard from './TiltCard'
-import { CASE_STUDIES } from '../data/caseStudies'
+import ProjectPoster from './ProjectPoster'
+import { CASE_STUDIES, CASE_STUDY_ORDER } from '../data/caseStudies'
+import { SHOWCASE } from '../data/showcase'
 
 const IMG_BASE = import.meta.env.BASE_URL + 'assets/images/'
 
-const shots = (dir, list) =>
-  list.map(([slug, caption]) => ({
-    src: `${IMG_BASE}projects/${dir}/${slug}.webp`,
-    thumb: `${IMG_BASE}projects/${dir}/${slug}.thumb.webp`,
-    caption,
-  }))
+// Projects with a case study: a poster on the front page and a full page at
+// #/work/<slug>. Content lives in src/data/.
+const featured = CASE_STUDY_ORDER.map((slug) => ({ ...CASE_STUDIES[slug], show: SHOWCASE[slug] }))
 
-const BEANOVA_GALLERY = shots('beanova', [
-  ['hero', 'Hero: a single AI-generated video (Kling v3.0) scrubs forward and rewinds with the scroll.'],
-  ['story-1', 'Captions sit on a four-layer legibility system, so they stay readable over moving footage.'],
-  ['story-2', 'Later sections keep the same scrubbed footage, with a call to action over it.'],
-  ['story-3', 'The closing section. On phones and with reduced motion, a still image replaces the video.'],
-])
-
-// Production systems open a full case-study page; their content lives in
-// src/data/caseStudies.js.
-const caseCard = (id, slug) => {
-  const cs = CASE_STUDIES[slug]
-  return {
-    id,
-    title: cs.title,
-    category: cs.category,
-    caseStudy: slug,
-    image: cs.hero.thumb || cs.hero.src,
-    tech: cs.stack,
-    live: cs.live || '#',
-    status: cs.status,
-  }
-}
-
+// 2023 practice builds, folded away under "Earlier work".
 const projects = [
-  caseCard(5, 'everyday-crackers'),
-  caseCard(9, 'nuigent'),
-  caseCard(12, 'nui-studio'),
-  caseCard(13, 'nui-dev'),
-  caseCard(10, 'savoria'),
-  caseCard(11, 'medicore'),
-  caseCard(14, 'azlin'),
-  caseCard(6, 'bloomsberry'),
-  {
-    id: 8,
-    title: 'Beanova',
-    category: 'Front-end',
-    gallery: BEANOVA_GALLERY,
-    emoji: '☕',
-    accent: '#C8964F',
-    tech: ['HTML5', 'CSS3', 'JavaScript', 'ffmpeg'],
-    problem:
-      'I wanted to see how far a single hand-coded page could go with AI-generated media doing all the visual work — a cinematic, scroll-driven story for a coffee shop that still holds up with no JavaScript and no video support.',
-    solution:
-      'Built a one-page site in plain HTML, CSS and vanilla JS — one folder, no framework, no build step. A single AI-generated hero video (Kling v3.0) scrubs forward and rewinds with the scroll via a blob fetch and an eased rAF loop; section stills came from Soul 2, all processed with ffmpeg. A four-layer legibility system keeps captions readable over the footage, and five accessibility gates swap in a designed still image on phones and for reduced-motion visitors.',
-    result:
-      'A complete, cinematic coffee-shop site that stays fully functional even if the video never loads. Verified with a headless-Chrome self-test covering scrub tracking, caption timing, the press-and-hold interaction, the no-video fallback, reduced motion both directions, phone widths and a zero-console-error pass. ~28.5 AI-media credits total; deploys as static files to any host.',
-    role: 'Solo Front-end Developer',
-    features: [
-      'Scroll-scrubbed AI hero video (forward + rewind)',
-      'Press-and-hold "pour your own cup" reveal',
-      'Four-layer caption legibility system',
-      'Reduced-motion & mobile still-image fallbacks',
-    ],
-    github: 'https://github.com/nahid864/Beanova',
-    live: 'https://nahid864.github.io/Beanova/',
-  },
   {
     id: 2,
     title: 'TinyOne',
@@ -85,7 +30,6 @@ const projects = [
     ],
     github: 'https://github.com/nahid864',
     live: 'https://nahid864.github.io/tinyone',
-    era: 'earlier',
   },
   {
     id: 3,
@@ -105,7 +49,6 @@ const projects = [
     ],
     github: 'https://github.com/nahid864',
     live: 'https://nahid864.github.io/E-school',
-    era: 'earlier',
   },
   {
     id: 4,
@@ -125,7 +68,6 @@ const projects = [
     ],
     github: 'https://github.com/nahid864',
     live: 'https://nahid864.github.io/Minimo_full/',
-    era: 'earlier',
   },
 ]
 
@@ -136,7 +78,7 @@ const filters = ['All', 'Full-stack', 'Laravel', 'Front-end', 'AI']
  * reads as a branded graphic rather than imitating a real screenshot — the
  * tech stack is the honest thing to show when the visual isn't available.
  */
-function ProjectPoster({ title, emoji, tech = [], accent }) {
+function FallbackPoster({ title, emoji, tech = [], accent }) {
   return (
     <div
       className="absolute inset-0 flex flex-col items-center justify-center gap-3 overflow-hidden"
@@ -225,123 +167,49 @@ function BrowserMockup({ image, title, emoji = '💻', tech, accent = '#FF5A1F',
         )}
         {/* Poster — shown when a project has no screenshot, or the file 404s */}
         {showPoster && (
-          <ProjectPoster title={title} emoji={emoji} tech={tech} accent={accent} />
+          <FallbackPoster title={title} emoji={emoji} tech={tech} accent={accent} />
         )}
       </div>
     </div>
   )
 }
 
-/**
- * The ribbon in the corner of a card. The honest states:
- *   live     — public and open to anyone
- *   daily    — in daily use by its owner, without a public demo
- *   building — actively being worked on right now
- *   built    — finished and working, but not deployed for the public
- *   (none)   — nothing to say
- */
-function StatusRibbon({ status, live }) {
-  if (!['live', 'daily', 'building', 'built'].includes(status)) return null
-
-  const isLive = live && live !== '#'
-  const label =
-    status === 'live'
-      ? 'Live'
-      : status === 'daily'
-      ? 'In daily use'
-      : status === 'building'
-      ? isLive
-        ? 'Live · in progress'
-        : 'In development'
-      : isLive
-        ? 'Live'
-        : 'Built · not yet deployed'
-
-  const tone =
-    status === 'building'
-      ? 'border-brand-orange/40 text-brand-orange'
-      : 'border-emerald-400/40 text-emerald-300'
-
-  return (
-    <span
-      className={`absolute top-3 left-3 z-10 inline-flex items-center gap-1.5 bg-brand-bg/90 border ${tone} text-[10px] font-semibold uppercase tracking-wider rounded-full px-2.5 py-1 backdrop-blur-sm`}
-    >
-      <span
-        className={`w-1.5 h-1.5 rounded-full ${
-          status === 'building' ? 'bg-brand-orange animate-pulse' : 'bg-emerald-400'
-        }`}
-      />
-      {label}
-    </span>
-  )
+const STATUS = {
+  live: ['Live', 'bg-emerald-400'],
+  daily: ['In daily use at my own shop', 'bg-emerald-400'],
+  building: ['In development', 'bg-brand-orange'],
+  built: ['Built, not yet deployed', 'bg-sky-400'],
 }
 
-function Gallery({ items, title, live }) {
-  const [i, setI] = useState(0)
-  const stripRef = useRef(null)
-  const go = (n) => setI((n + items.length) % items.length)
-
-  useEffect(() => {
-    const onKey = (e) => {
-      if (e.key === 'ArrowRight') go(i + 1)
-      if (e.key === 'ArrowLeft') go(i - 1)
-    }
-    document.addEventListener('keydown', onKey)
-    return () => document.removeEventListener('keydown', onKey)
-  })
-
-  useEffect(() => {
-    stripRef.current?.children[i]?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' })
-  }, [i])
-
-  const shot = items[i]
-
+function FeaturedCard({ p }) {
+  const { show } = p
+  const [label, dot] = STATUS[p.status]
   return (
-    <div>
-      <div className="relative group/gal">
-        <BrowserMockup image={shot.src} title={title} live={live} />
-        {['left', 'right'].map((side) => (
-          <button
-            key={side}
-            onClick={() => go(side === 'left' ? i - 1 : i + 1)}
-            aria-label={side === 'left' ? 'Previous screenshot' : 'Next screenshot'}
-            className={`absolute top-1/2 ${side === 'left' ? 'left-2' : 'right-2'} w-9 h-9 rounded-full bg-black/60 hover:bg-brand-orange text-white flex items-center justify-center transition opacity-80 sm:opacity-0 sm:group-hover/gal:opacity-100 focus:opacity-100`}
-          >
-            {side === 'left' ? <ChevronLeft size={18} /> : <ChevronRight size={18} />}
-          </button>
-        ))}
-      </div>
-
-      <div className="flex items-start gap-3 mt-3 min-h-[2.5rem]">
-        <span className="shrink-0 text-[10px] font-semibold text-brand-orange bg-brand-orange/10 border border-brand-orange/30 rounded-full px-2 py-0.5 mt-0.5 tabular-nums">
-          {i + 1} / {items.length}
-        </span>
-        <p className="text-brand-gray text-xs leading-relaxed" aria-live="polite">
-          {shot.caption}
+    <article className={`reveal group relative ${show.big ? 'md:col-span-2 grid lg:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] gap-x-10 gap-y-6 items-center' : 'flex flex-col gap-6'}`}>
+      <ProjectPoster show={show} />
+      <div>
+        <p className="text-[17px] font-semibold" style={{ color: show.ink }}>{show.kind}</p>
+        <h3 className={`text-white font-bold tracking-tight mt-1 ${show.big ? 'text-3xl md:text-[42px] md:leading-tight' : 'text-[28px] leading-tight'}`}>
+          {/* The link covers the whole card, poster included. */}
+          <a href={`#/work/${p.slug}`} className="after:absolute after:inset-0 after:content-['']">{p.title}</a>
+        </h3>
+        <p className="text-brand-gray text-base leading-relaxed mt-3">{show.blurb}</p>
+        <p className="flex flex-wrap gap-x-7 gap-y-2 mt-5">
+          {show.facts.map(([n, l]) => (
+            <span key={l} className="text-brand-gray text-sm"><b className="text-white text-xl font-bold mr-1.5 tabular-nums">{n}</b>{l}</span>
+          ))}
         </p>
+        <p className="flex items-center gap-2 text-brand-gray text-[13px] font-medium mt-4">
+          <span className={`w-2 h-2 rounded-full ${dot}`} />{label}
+        </p>
+        <p aria-hidden="true" className="inline-block mt-5 text-white font-semibold text-[15px] underline decoration-brand-orange decoration-2 underline-offset-[6px] group-hover:text-brand-orange transition-colors">Read the case study</p>
       </div>
-
-      <div ref={stripRef} className="flex gap-2 overflow-x-auto mt-3 pb-1 snap-x">
-        {items.map((s, n) => (
-          <button
-            key={s.src}
-            onClick={() => setI(n)}
-            aria-label={`Show screenshot ${n + 1}`}
-            aria-current={n === i}
-            className={`shrink-0 snap-start w-24 rounded-md overflow-hidden border-2 transition ${
-              n === i ? 'border-brand-orange' : 'border-transparent opacity-60 hover:opacity-100'
-            }`}
-          >
-            <img src={s.src} alt="" loading="lazy" className="w-full aspect-[16/10] object-cover object-top" />
-          </button>
-        ))}
-      </div>
-    </div>
+    </article>
   )
 }
 
 function ProjectCard({ p, onOpen }) {
-  const open = () => (p.caseStudy ? (window.location.hash = `#/work/${p.caseStudy}`) : onOpen(p))
+  const open = () => onOpen(p)
   return (
     <div
       className="reveal group cursor-pointer scene rounded-xl"
@@ -358,25 +226,19 @@ function ProjectCard({ p, onOpen }) {
     >
       <TiltCard max={6} scale={1.015} className="relative overflow-hidden rounded-xl">
         <BrowserMockup
-          image={p.image || p.gallery?.[0]?.thumb || p.gallery?.[0]?.src}
+          image={p.image}
           title={p.title}
           emoji={p.emoji}
           tech={p.tech}
           accent={p.accent}
           live={p.live}
         />
-        <StatusRibbon status={p.status} live={p.live} />
-        {(p.caseStudy || p.gallery?.length > 1) && (
-          <span className="absolute top-3 right-3 z-10 bg-brand-bg/90 border border-white/10 text-white/80 text-[10px] font-semibold rounded-full px-2.5 py-1 backdrop-blur-sm">
-            {p.caseStudy ? 'Case study' : `${p.gallery.length} screens`}
-          </span>
-        )}
         {/* Hover overlay */}
         <div className="absolute inset-0 bg-brand-orange/85 opacity-0 group-hover:opacity-100 transition-all duration-300 flex flex-col items-center justify-center gap-2 rounded-xl">
           <div className="bg-white/20 rounded-full p-3">
             <ExternalLink className="text-white" size={22} />
           </div>
-          <p className="text-white font-semibold text-sm">{p.caseStudy ? 'Read the case study' : 'View details'}</p>
+          <p className="text-white font-semibold text-sm">View details</p>
         </div>
       </TiltCard>
       <div className="mt-3 px-1">
@@ -401,12 +263,9 @@ export default function Portfolio() {
   const closeBtnRef = useRef(null)
   const firstFilterRun = useRef(true)
 
-  /* 2023 practice sites still belong to the record, but they no longer lead it.
-     They live in a collapsed "Earlier work" section rather than competing with
-     the production systems for attention. */
   const inFilter = (p) => active === 'All' || p.category === active
-  const filtered = projects.filter((p) => p.era !== 'earlier' && inFilter(p))
-  const earlier = projects.filter((p) => p.era === 'earlier' && inFilter(p))
+  const filtered = featured.filter(inFilter)
+  const earlier = projects.filter(inFilter)
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -473,8 +332,8 @@ export default function Portfolio() {
           <h2 className="section-heading">
             Featured <span className="text-gradient">Projects</span>
           </h2>
-          <p className="text-brand-gray text-sm sm:text-base max-w-xl mx-auto mt-3">
-            A selection of projects I've built — click any card for full details.
+          <p className="text-brand-gray text-sm sm:text-base max-w-2xl mx-auto mt-3">
+            AI agents and harnesses, online shops, and the software that runs restaurants, hospitals and service companies. Open any project for the full story.
           </p>
         </div>
 
@@ -496,9 +355,9 @@ export default function Portfolio() {
         </div>
 
         {/* Grid */}
-        <div className="portfolio-grid grid sm:grid-cols-2 lg:grid-cols-2 gap-6">
+        <div className="portfolio-grid grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-16 md:gap-y-20">
           {filtered.map((p) => (
-            <ProjectCard key={p.id} p={p} onOpen={setModal} />
+            <FeaturedCard key={p.slug} p={p} />
           ))}
         </div>
 
@@ -536,7 +395,7 @@ export default function Portfolio() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="project-modal-title"
-            className={`modal-content bg-brand-card border border-brand-border rounded-2xl ${modal.gallery?.length ? 'max-w-4xl' : 'max-w-2xl'} w-full max-h-[90vh] overflow-y-auto`}
+            className={`modal-content bg-brand-card border border-brand-border rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto`}
           >
             {/* Modal header */}
             <div className="flex items-center justify-between p-5 border-b border-brand-border">
@@ -558,18 +417,14 @@ export default function Portfolio() {
 
             {/* Screenshot */}
             <div className="p-5 border-b border-brand-border">
-              {modal.gallery?.length ? (
-                <Gallery key={modal.id} items={modal.gallery} title={modal.title} live={modal.live} />
-              ) : (
-                <BrowserMockup
-                  image={modal.image}
-                  title={modal.title}
-                  emoji={modal.emoji}
-                  tech={modal.tech}
-                  accent={modal.accent}
-                  live={modal.live}
-                />
-              )}
+              <BrowserMockup
+                image={modal.image}
+                title={modal.title}
+                emoji={modal.emoji}
+                tech={modal.tech}
+                accent={modal.accent}
+                live={modal.live}
+              />
             </div>
 
             {/* Case study */}

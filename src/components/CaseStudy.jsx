@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react'
 import { ArrowLeft, ArrowRight, ExternalLink, Github, CheckCircle2, XCircle, X, ChevronLeft, ChevronRight, Maximize2 } from 'lucide-react'
 import { CASE_STUDIES, CASE_STUDY_ORDER } from '../data/caseStudies'
+import { SHOWCASE } from '../data/showcase'
 import ArchitectureDiagram from './ArchitectureDiagram'
+import { EXTRAS } from './CaseExtras'
+import Film from './film/Film'
 
 const STATUS = {
   live: { label: 'Live', tone: 'border-emerald-400/40 text-emerald-300', dot: 'bg-emerald-400' },
@@ -128,7 +131,7 @@ function ShotGrid({ shots, onOpen, cols = 'sm:grid-cols-2' }) {
               </span>
             )}
           </button>
-          <figcaption className="text-brand-gray text-xs leading-relaxed mt-2">{s.caption}</figcaption>
+          <figcaption className="text-brand-gray text-sm leading-relaxed mt-2">{s.caption}</figcaption>
         </figure>
       ))}
     </div>
@@ -222,12 +225,11 @@ function Roles({ roles, onOpen }) {
   )
 }
 
-function Section({ eyebrow, title, intro, children }) {
+function Section({ title, intro, children }) {
   return (
-    <section className="py-12 md:py-16 border-t border-brand-border">
-      {eyebrow && <p className="section-subheading text-left">{eyebrow}</p>}
-      <h2 className="text-2xl md:text-3xl font-bold text-white">{title}</h2>
-      {intro && <p className="text-brand-gray text-sm md:text-base leading-relaxed mt-3 max-w-3xl">{intro}</p>}
+    <section className="py-14 md:py-20 border-t border-brand-border">
+      <h2 className="text-2xl md:text-4xl font-bold text-white tracking-tight">{title}</h2>
+      {intro && <p className="text-brand-gray text-base leading-relaxed mt-4 max-w-3xl">{intro}</p>}
       <div className="mt-8">{children}</div>
     </section>
   )
@@ -238,7 +240,8 @@ export default function CaseStudy({ slug }) {
   const [viewer, setViewer] = useState(null)
 
   useEffect(() => {
-    window.scrollTo(0, 0)
+    // Instant: the page's smooth scrolling would play the whole film backwards.
+    window.scrollTo({ top: 0, behavior: 'instant' })
     if (cs) document.title = `${cs.title} · Case study | Azmol Huda Nahid`
     return () => {
       document.title = 'Azmol Huda Nahid | Full-Stack Web Developer'
@@ -257,96 +260,89 @@ export default function CaseStudy({ slug }) {
   const open = (shots, index) => setViewer({ shots, index })
   const go = (i) => setViewer((v) => ({ ...v, index: (i + v.shots.length) % v.shots.length }))
   const status = STATUS[cs.status]
+  const show = SHOWCASE[slug]
+  const Extra = EXTRAS[slug]
   const pos = CASE_STUDY_ORDER.indexOf(slug)
   const prev = CASE_STUDIES[CASE_STUDY_ORDER[(pos - 1 + CASE_STUDY_ORDER.length) % CASE_STUDY_ORDER.length]]
   const next = CASE_STUDIES[CASE_STUDY_ORDER[(pos + 1) % CASE_STUDY_ORDER.length]]
 
   return (
-    <main id="main" className="bg-brand-bg min-h-screen pt-24 md:pt-28">
-      <article className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
-        <a href="#portfolio" className="inline-flex items-center gap-2 text-brand-gray hover:text-brand-orange text-sm transition">
-          <ArrowLeft size={16} /> All projects
-        </a>
-
-        {/* Hero */}
-        <header className="mt-6 grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] gap-10 items-center">
-          <div>
-            <div className="flex flex-wrap items-center gap-3">
-              <span className={`inline-flex items-center gap-1.5 border ${status.tone} text-[11px] font-semibold uppercase tracking-wider rounded-full px-3 py-1`}>
+    <main id="main" className="bg-brand-bg min-h-screen">
+      <header className="pt-24 md:pt-32 pb-14 md:pb-20" style={{ background: show.field }}>
+        <div className="max-w-[1320px] mx-auto px-[18px] md:px-6">
+          <a href="#portfolio" className="inline-flex items-center gap-2 min-h-[44px] text-white/80 hover:text-white text-sm transition">
+            <ArrowLeft size={16} /> All projects
+          </a>
+          <div className="mt-4 grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] gap-x-16 gap-y-8 lg:items-end">
+            <div>
+              <h1 className="text-5xl md:text-7xl font-bold text-white tracking-tight leading-[1.04]">{cs.title}</h1>
+              <p className="text-xl md:text-2xl font-semibold mt-4" style={{ color: show.ink }}>{show.kind}</p>
+              <span className={`mt-6 inline-flex items-center gap-2 border bg-brand-bg/80 ${status.tone} text-xs font-semibold rounded-full px-3.5 py-1.5`}>
                 <span className={`w-1.5 h-1.5 rounded-full ${status.dot}`} />
                 {status.label}
               </span>
-              <span className="text-xs text-brand-orange bg-brand-orange/10 border border-brand-orange/30 rounded-full px-3 py-1">{cs.category}</span>
             </div>
-            <h1 className="text-4xl md:text-5xl font-bold text-white mt-5">{cs.title}</h1>
-            <p className="text-brand-gray text-base md:text-lg leading-relaxed mt-4">{cs.tagline}</p>
-            <p className="text-white/60 text-xs mt-3">{cs.statusNote}</p>
-            <dl className="mt-6 text-sm">
-              <dt className="text-brand-gray/60 text-[10px] uppercase tracking-wider">My role</dt>
-              <dd className="text-white font-medium mt-1">{cs.role}</dd>
-            </dl>
-            <div className="flex flex-wrap gap-3 mt-6">
-              {cs.live && (
-                <a href={cs.live} target="_blank" rel="noopener noreferrer" className="btn-primary text-sm inline-flex items-center gap-2">
-                  <ExternalLink size={15} /> Visit live site
-                </a>
-              )}
-              {cs.github && (
-                <a href={cs.github} target="_blank" rel="noopener noreferrer" className="btn-outline text-sm inline-flex items-center gap-2">
-                  <Github size={15} /> Source code
-                </a>
-              )}
+            <div>
+              <p className="text-white/90 text-base md:text-[17px] leading-relaxed">{show.plain}</p>
+              <div className="flex flex-wrap gap-3 mt-6">
+                {cs.live && (
+                  <a href={cs.live} target="_blank" rel="noopener noreferrer" className="btn-primary text-sm inline-flex items-center gap-2">
+                    <ExternalLink size={15} /> Visit live site
+                  </a>
+                )}
+                {cs.github && (
+                  <a href={cs.github} target="_blank" rel="noopener noreferrer" className="text-sm inline-flex items-center gap-2 font-semibold py-3 px-6 rounded-lg border border-white/40 text-white hover:bg-white hover:text-black transition">
+                    <Github size={15} /> Source code
+                  </a>
+                )}
+              </div>
             </div>
           </div>
-          <button onClick={() => open([cs.hero], 0)} className="block rounded-2xl overflow-hidden border border-brand-border shadow-2xl shadow-black/50 text-left" aria-label={`Enlarge: ${cs.hero.caption}`}>
-            <div className="bg-[#1e1e1e] px-3 py-2 flex items-center gap-2 border-b border-brand-border">
-              <span className="w-2.5 h-2.5 rounded-full bg-red-500" />
-              <span className="w-2.5 h-2.5 rounded-full bg-yellow-400" />
-              <span className="w-2.5 h-2.5 rounded-full bg-green-500" />
-              <span className="flex-1 mx-3 bg-[#2a2a2a] rounded-md px-3 py-1 text-[10px] text-brand-gray truncate">
-                {cs.live ? cs.live.replace(/^https?:\/\//, '').replace(/\/$/, '') : cs.slug}
-              </span>
-            </div>
-            <img src={cs.hero.src} alt={cs.hero.caption} className="w-full aspect-[16/10] object-cover object-top" />
-          </button>
-        </header>
+        </div>
+      </header>
 
+      <Film key={slug} slug={slug} />
+
+      <article className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 pt-16 md:pt-24">
         {/* At a glance */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-12">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-9">
           {cs.glance.map((g) => (
-            <div key={g.label} className="bg-brand-card border border-brand-border rounded-xl p-4">
-              <p className="text-white text-xl md:text-2xl font-bold">{g.value}</p>
-              <p className="text-brand-gray text-xs mt-1">{g.label}</p>
+            <div key={g.label}>
+              <p className={`text-white font-bold leading-none tabular-nums ${g.value.length > 8 ? 'text-xl md:text-2xl' : 'text-3xl md:text-5xl'}`}>{g.value}</p>
+              <p className="text-brand-gray text-sm mt-3 break-words">{g.label}</p>
             </div>
           ))}
         </div>
 
-        {/* Tech */}
-        <div className="flex flex-wrap gap-2 mt-6">
-          {cs.stack.map((t) => (
-            <span key={t} className="text-[11px] font-medium text-brand-gray bg-brand-card border border-brand-border rounded-md px-2.5 py-1">{t}</span>
-          ))}
-        </div>
+        <dl className="mt-14 grid md:grid-cols-3 gap-x-10 gap-y-6 text-[15px] leading-relaxed">
+          <div><dt className="text-white font-semibold">Where it stands</dt><dd className="text-brand-gray mt-1">{cs.statusNote}</dd></div>
+          <div><dt className="text-white font-semibold">My role</dt><dd className="text-brand-gray mt-1">{cs.role}</dd></div>
+          <div><dt className="text-white font-semibold">Built with</dt><dd className="text-brand-gray mt-1">{cs.stack.join(', ')}</dd></div>
+        </dl>
 
         {/* Story */}
-        <Section eyebrow="Overview" title="The problem, and what I built">
-          <div className="grid md:grid-cols-3 gap-6">
-            {[
-              ['The problem', cs.problem],
-              ['What I built', cs.built],
-              ['The outcome', cs.outcome],
-            ].map(([label, body]) => (
-              <div key={label} className="bg-brand-card border border-brand-border rounded-xl p-5">
-                <p className="text-brand-orange text-xs font-semibold uppercase tracking-wider mb-2">{label}</p>
-                <p className="text-brand-gray text-sm leading-relaxed">{body}</p>
-              </div>
-            ))}
-          </div>
-        </Section>
+        <div className="mt-14">
+          <Section title="The problem, and what I built" intro={cs.tagline}>
+            <dl className="space-y-9">
+              {[
+                ['The problem', cs.problem],
+                ['What I built', cs.built],
+                ['The outcome', cs.outcome],
+              ].map(([label, body]) => (
+                <div key={label} className="grid md:grid-cols-[220px_minmax(0,1fr)] gap-x-8 gap-y-2">
+                  <dt className="text-brand-orange text-lg font-semibold">{label}</dt>
+                  <dd className="text-white/85 text-base leading-[1.8] max-w-[68ch]">{body}</dd>
+                </div>
+              ))}
+            </dl>
+          </Section>
+        </div>
+
+        {Extra && <Extra />}
 
         {/* Roles (Savoria) */}
         {cs.roles && (
-          <Section eyebrow="Access control" title={cs.rolesTitle} intro={cs.rolesIntro}>
+          <Section title={cs.rolesTitle} intro={cs.rolesIntro}>
             <AccessMatrix access={cs.access} />
             <div className="mt-12">
               <Roles roles={cs.roles} onOpen={open} />
@@ -356,18 +352,18 @@ export default function CaseStudy({ slug }) {
 
         {/* How the pieces fit, for the projects where that is the story */}
         {cs.architecture && (
-          <Section eyebrow="Architecture" title="How the two systems fit together" intro={cs.architecture}>
+          <Section title="How the two systems fit together" intro={cs.architecture}>
             <ArchitectureDiagram />
           </Section>
         )}
 
         {/* Feature sections */}
         {cs.sections.map((s) => (
-          <Section key={s.id} eyebrow="Feature" title={s.title} intro={s.intro}>
+          <Section key={s.id} title={s.title} intro={s.intro}>
             <ul className="grid sm:grid-cols-2 gap-x-8 gap-y-2 mb-8">
               {s.points.map((p) => (
-                <li key={p} className="flex gap-2 text-sm text-white/90 leading-relaxed">
-                  <CheckCircle2 size={15} className="text-brand-orange mt-0.5 shrink-0" />
+                <li key={p} className="flex gap-2.5 text-[15px] text-white/90 leading-relaxed">
+                  <CheckCircle2 size={16} className="text-brand-orange mt-1 shrink-0" />
                   {p}
                 </li>
               ))}
@@ -377,18 +373,29 @@ export default function CaseStudy({ slug }) {
         ))}
 
         {/* Decisions */}
-        <Section eyebrow="Engineering" title="Decisions worth explaining">
+        <Section title="Decisions worth explaining">
           <div className="grid md:grid-cols-2 gap-4">
             {cs.decisions.map((d) => (
               <div key={d.title} className="bg-brand-card border border-brand-border rounded-xl p-5">
                 <h3 className="text-white font-semibold">{d.title}</h3>
-                <p className="text-brand-gray text-sm leading-relaxed mt-2">{d.body}</p>
+                <p className="text-brand-gray text-[15px] leading-relaxed mt-2">{d.body}</p>
               </div>
             ))}
           </div>
         </Section>
 
-        <p className="text-brand-gray/60 text-xs leading-relaxed border-t border-brand-border pt-6">{cs.note}</p>
+        <Section title="What this project taught me">
+          <div className="grid md:grid-cols-2 gap-x-12 gap-y-9">
+            {show.learn.map(([title, body]) => (
+              <div key={title}>
+                <h3 className="text-white text-xl font-semibold">{title}</h3>
+                <p className="text-brand-gray text-base leading-relaxed mt-2 max-w-[60ch]">{body}</p>
+              </div>
+            ))}
+          </div>
+        </Section>
+
+        <p className="text-brand-gray text-sm leading-relaxed border-t border-brand-border pt-6">{cs.note}</p>
 
         {/* Prev / next */}
         <nav aria-label="More projects" className="grid sm:grid-cols-2 gap-4 mt-10">

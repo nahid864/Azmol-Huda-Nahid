@@ -17,7 +17,6 @@ export const CASE_STUDIES = {
     live: 'https://everydaycrackers.com',
     role: 'Solo Full-Stack Developer, and the owner of the business',
     stack: ['Laravel 12', 'PHP 8.2', 'MySQL', 'Tailwind CSS', 'Alpine.js', 'Steadfast API', 'Google Apps Script', 'REST API'],
-    hero: img('edc/admin-dashboard', 'The admin: operational numbers, the review queue and low stock per colour.'),
     glance: [
       { value: 'Live', label: 'everydaycrackers.com' },
       { value: '20', label: 'admin modules' },
@@ -188,7 +187,6 @@ export const CASE_STUDIES = {
     github: 'https://github.com/nahid864/restaurant-management-system',
     role: 'Solo Full-Stack Developer',
     stack: ['Laravel 10', 'PHP 8.1', 'MySQL', 'Blade', 'Alpine.js', 'Multi-tenant'],
-    hero: img('savoria/roles/waiter/floor-tables', 'Live floor plan, signed in as a waiter.'),
     glance: [
       { value: '5', label: 'fixed roles' },
       { value: '66', label: 'pages walked as every role' },
@@ -341,15 +339,6 @@ export const CASE_STUDIES = {
     statusNote: 'Built and working. Not deployed publicly.',
     role: 'Solo Full-Stack Developer',
     stack: ['Laravel 10', 'PHP 8.1', 'MySQL', 'Blade', 'AdminLTE', 'Spatie Permission'],
-    hero: img('medicore/wards-board', 'Bed board: occupancy by ward, days admitted and the outstanding balance.', {
-      notes: [
-        { x: 25, y: 13, text: 'Occupancy is counted from the admissions themselves, so the board cannot disagree with the ward.' },
-        { x: 35, y: 30, text: 'What the current inpatients owe, in one figure, read from the ledger rather than stored.' },
-        { x: 79, y: 31, text: 'Patients past their expected discharge date, named. This is the list the ward actually chases.' },
-        { x: 33, y: 39, text: 'Five bed states, including cleaning and maintenance, so a bed is not offered before it is ready.' },
-        { x: 26, y: 57, text: 'Each occupied bed shows the patient, the consultant and the day count of the stay.' },
-      ],
-    }),
     glance: [
       { value: '3', label: 'halves: pharmacy, OPD, wards' },
       { value: '1', label: 'balance per patient' },
@@ -380,7 +369,6 @@ export const CASE_STUDIES = {
         intro: 'Appointments run on a slot grid where the database, not the application, refuses a double booking.',
         points: ['Doctor schedules and time off', 'Live queue board for the consultation desk', 'Prescriptions that flow straight to the pharmacy', 'Duplicate-patient check at registration'],
         shots: [
-          img('medicore/appointments-slots', 'Appointment slot grid.'),
           img('medicore/appointments-queue', 'Live consultation queue.'),
           img('medicore/prescriptions', 'Prescriptions.'),
           img('medicore/patients', 'Patient records.'),
@@ -392,7 +380,15 @@ export const CASE_STUDIES = {
         intro: 'Admitted patients build up a running bill, and every charge, from ward, pharmacy or consultation, lands in one balance.',
         points: ['Bed board with occupancy per ward', 'Admissions, bed transfers, drug chart and nursing notes', 'One balance per patient, read from the ledger', 'A single payment split across several debts'],
         shots: [
-          img('medicore/wards-board', 'Bed board.'),
+          img('medicore/wards-board', 'Bed board: occupancy by ward, days admitted and the outstanding balance.', {
+            notes: [
+              { x: 25, y: 13, text: 'Occupancy is counted from the admissions themselves, so the board cannot disagree with the ward.' },
+              { x: 35, y: 30, text: 'What the current inpatients owe, in one figure, read from the ledger rather than stored.' },
+              { x: 79, y: 31, text: 'Patients past their expected discharge date, named. This is the list the ward actually chases.' },
+              { x: 33, y: 39, text: 'Five bed states, including cleaning and maintenance, so a bed is not offered before it is ready.' },
+              { x: 26, y: 57, text: 'Each occupied bed shows the patient, the consultant and the day count of the stay.' },
+            ],
+          }),
           img('medicore/admissions', 'Admissions with a running bill.'),
           img('medicore/billing', 'Patient balances.'),
         ],
@@ -426,7 +422,6 @@ export const CASE_STUDIES = {
     statusNote: 'Built and working. Not deployed publicly.',
     role: 'Solo Full-Stack Developer',
     stack: ['Laravel 10', 'PHP 8.1', 'MySQL', 'Blade', 'Alpine.js'],
-    hero: img('pos/pos', 'Counter point of sale.'),
     glance: [
       { value: '3', label: 'fixed roles' },
       { value: '4', label: 'payment methods, split in one bill' },
@@ -481,7 +476,6 @@ export const CASE_STUDIES = {
     statusNote: 'In daily use at my own shop, Everyday Crackers.BD, and still being developed.',
     role: 'Solo Developer: architecture, agents, infrastructure',
     stack: ['Python', 'FastAPI', 'Groq', 'Google Gemini', 'Meta Graph API', 'SQLite', 'Docker', 'Cloudflare Tunnel'],
-    hero: img('nuigent/landing', 'The Nuigent landing page.'),
     glance: [
       { value: '6', label: 'models in the reply ensemble' },
       { value: '2,811', label: 'automated tests passing' },
@@ -503,6 +497,7 @@ export const CASE_STUDIES = {
         intro: 'One agent handles the front desk: messages, comments, orders and posts, all in the brand\'s voice.',
         points: ['Replies in seconds, in Bangla or English, from real prices and product facts', 'Captures and confirms orders, then takes stock on the shop', 'Generates branded posters, captions and promo videos', 'Schedules and publishes to Facebook and Instagram'],
         shots: [
+          img('nuigent/landing', 'The public site.'),
           img('nuigent/landing-2', 'A Bangla enquiry answered and the order captured.'),
           img('nuigent/landing-3', 'The work the agents take on.'),
         ],
@@ -526,7 +521,6 @@ export const CASE_STUDIES = {
     statusNote: 'In development. It runs on my own machine; publishing has only just started.',
     role: 'Solo Developer: pipeline, agents, animation engine',
     stack: ['Python', 'FastAPI', 'SQLite', 'JavaScript', 'Playwright', 'ffmpeg', 'Gemini', 'Groq', 'NVIDIA NIM'],
-    hero: img('nui-studio/covers', 'Covers the studio made for its own videos, in English and Bangla.'),
     glance: [
       { value: '8', label: 'channels: four English, four Bangla twins' },
       { value: '550', label: 'finished videos, dubs included (17 Dec 2026)' },
@@ -542,7 +536,7 @@ export const CASE_STUDIES = {
     sections: [
       {
         id: 'pipeline',
-        title: 'From a topic to a finished video',
+        title: 'Every video can be inspected',
         intro: 'Each video is one run on a phase engine, so a failed step can be retried and a doubtful one can wait for me.',
         points: [
           'A fact gate matches each claim in the script to a researched fact; one that still fails holds the video',
@@ -573,7 +567,6 @@ export const CASE_STUDIES = {
     statusNote: 'In development. A local tool I run on my own machine, tried so far on demo projects and on itself.',
     role: 'Solo Developer: agents, pipelines, console',
     stack: ['Python', 'FastAPI', 'SQLite', 'Playwright', 'pytest', 'PHPUnit', 'Git worktrees'],
-    hero: img('nui-dev/bug-fix', 'A finished bug-fix run on a demo shop: reproduced by a failing test, then fixed.'),
     glance: [
       { value: '9', label: 'agents' },
       { value: '5', label: 'pipelines, one per kind of work' },
@@ -598,6 +591,7 @@ export const CASE_STUDIES = {
           'UI review: provable HTML checks first, then a vision model on the screenshots',
         ],
         shots: [
+          img('nui-dev/bug-fix', 'A finished bug-fix run on a demo shop: reproduced by a failing test, then fixed.'),
           img('nui-dev/team', 'The crew, grouped by delivery, security, quality and design.'),
           img('nui-dev/security', 'A security run on the Laravel demo shop, phase by phase.'),
         ],
@@ -620,7 +614,6 @@ export const CASE_STUDIES = {
     statusNote: 'Built, not launched. The company\'s domain still serves its previous WordPress site.',
     role: 'Solo Full-Stack Developer',
     stack: ['Laravel 12', 'PHP 8.2', 'Blade', 'Tailwind CSS', 'JavaScript', 'MySQL'],
-    hero: img('azlin/calculator', 'The load calculator: count the appliances, get a matching package.'),
     glance: [
       { value: '2', label: 'languages, each with its own URLs' },
       { value: '6', label: 'solar packages, priced in full' },
@@ -645,6 +638,7 @@ export const CASE_STUDIES = {
           'Repeat submissions within ten minutes return the first order instead of a second',
         ],
         shots: [
+          img('azlin/calculator', 'The load calculator: count the appliances, get a matching package.'),
           img('azlin/packages', 'Packages with full prices. Product pictures are labelled as concept illustrations.'),
           img('azlin/calculator-bn', 'The same calculator in Bangla, at its own address.'),
           img('azlin/track', 'Order tracking: order number plus phone.'),
@@ -658,6 +652,50 @@ export const CASE_STUDIES = {
     ],
     note: 'Screens are from a local build with seeded catalogue data. Phone numbers are masked.',
   },
+
+  beanova: {
+    slug: 'beanova',
+    title: 'Beanova',
+    tagline: 'A one-page coffee-shop site, coded by hand, where a single AI-generated film moves forward and back with the scroll.',
+    category: 'Front-end',
+    status: 'live',
+    statusNote: 'Live demo of a concept site. Beanova is not a real shop.',
+    live: 'https://nahid864.github.io/Beanova/',
+    github: 'https://github.com/nahid864/Beanova',
+    role: 'Solo Front-end Developer',
+    stack: ['HTML5', 'CSS3', 'JavaScript', 'ffmpeg'],
+    glance: [
+      { value: '1', label: 'page, in one folder' },
+      { value: '0', label: 'frameworks and build steps' },
+      { value: '4', label: 'layers keeping captions readable' },
+      { value: '~28.5', label: 'AI-media credits spent in total' },
+    ],
+    problem:
+      'I wanted to see how far a single hand-coded page could go with AI-generated media doing all the visual work: a cinematic, scroll-driven story for a coffee shop that still holds up with no JavaScript and no video support.',
+    built:
+      'A one-page site in plain HTML, CSS and JavaScript. A single AI-generated film (Kling v3.0) is fetched whole and moved forward or back by the scroll position through an eased animation loop. The section stills came from Soul 2, and everything was processed with ffmpeg. Five accessibility gates swap in a designed still image on phones and for visitors who prefer reduced motion.',
+    outcome:
+      'A complete site that stays fully usable even if the film never loads. It was checked with a headless Chrome test covering film tracking, caption timing, the press-and-hold interaction, the version without video, reduced motion in both directions, phone widths and a clean console. It deploys as static files to any host.',
+    sections: [
+      {
+        id: 'story',
+        title: 'A page you play',
+        intro: 'The visitor sets the pace. Every scene is a position in one film, not a separate animation.',
+        points: ['Film scrubs forward and rewinds with the scroll', 'Press and hold to pour your own cup', 'Four-layer treatment keeps captions readable over moving footage', 'Still images replace the film on phones and with reduced motion'],
+        shots: [
+          img('beanova/hero', 'The opening: one film, held on its first frame.'),
+          img('beanova/story-1', 'Captions stay readable over moving footage.'),
+          img('beanova/story-2', 'Later sections keep the same footage, with a call to action over it.'),
+          img('beanova/story-3', 'The closing section.'),
+        ],
+      },
+    ],
+    decisions: [
+      { title: 'Fetch the whole film first', body: 'Moving to an exact frame is unreliable while a video is still streaming. The page loads the file completely, then follows the scroll.' },
+      { title: 'No framework', body: 'One page with one interaction did not need one. The site is a folder that any host can serve.' },
+    ],
+    note: 'Footage and stills are AI-generated. Screens are from the site itself.',
+  },
 }
 
-export const CASE_STUDY_ORDER = ['everyday-crackers', 'nuigent', 'nui-studio', 'nui-dev', 'savoria', 'medicore', 'azlin', 'bloomsberry']
+export const CASE_STUDY_ORDER = ['nui-studio', 'nuigent', 'nui-dev', 'everyday-crackers', 'medicore', 'savoria', 'azlin', 'bloomsberry', 'beanova']

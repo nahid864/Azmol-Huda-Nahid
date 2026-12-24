@@ -107,9 +107,10 @@ await check('Portfolio browser mockup frames', async () => {
 // Screenshot portfolio
 await page.screenshot({ path: `${OUT}/03-portfolio.png`, fullPage: false });
 
-// 11. Click a project card to open modal (Beanova: production projects open a case-study page instead)
+// 11. Click a project card to open modal (earlier work only: the main projects open a case-study page instead)
 await check('Portfolio modal opens', async () => {
-  const card = page.locator('#portfolio .group', { hasText: 'Beanova' }).first();
+  await page.locator('#portfolio summary').click();
+  const card = page.locator('#portfolio .group', { hasText: 'TinyOne' }).first();
   await card.click();
   await page.waitForTimeout(500);
   const modal = page.locator('.modal-content');
@@ -128,7 +129,7 @@ await check('Portfolio modal opens', async () => {
 });
 
 // Every case study page renders, its images load, and nothing scrolls sideways
-for (const slug of ['everyday-crackers', 'nuigent', 'nui-studio', 'nui-dev', 'savoria', 'medicore', 'azlin', 'bloomsberry']) {
+for (const slug of ['everyday-crackers', 'nuigent', 'nui-studio', 'nui-dev', 'savoria', 'medicore', 'azlin', 'bloomsberry', 'beanova']) {
   await check(`Case study: ${slug}`, async () => {
     const p = await context.newPage();
     try {
